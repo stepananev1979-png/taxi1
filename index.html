@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAXI ЧУЛЫМ-МОТОРС</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #E8002D;
+      --red-dark: #a30020;
+      --yellow: #FFD700;
+      --black: #0a0a0a;
+      --carbon: #111111;
+      --gray: #1e1e1e;
+      --light-gray: #2e2e2e;
+      --white: #f0f0f0;
+      --stripe: #1a1a1a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Carbon fibre background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 4px,
+          rgba(255,255,255,0.015) 4px,
+          rgba(255,255,255,0.015) 8px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 4px,
+          rgba(255,255,255,0.015) 4px,
+          rgba(255,255,255,0.015) 8px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Racing stripes */
+    .racing-stripes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg,
+        var(--red) 0%,
+        var(--red) 40%,
+        var(--yellow) 40%,
+        var(--yellow) 55%,
+        var(--red) 55%,
+        var(--red) 100%
+      );
+      z-index: 100;
+    }
+
+    .racing-stripes-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg,
+        var(--red) 0%,
+        var(--red) 40%,
+        var(--yellow) 40%,
+        var(--yellow) 55%,
+        var(--red) 55%,
+        var(--red) 100%
+      );
+      z-index: 100;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* HEADER */
+    header {
+      width: 100%;
+      text-align: center;
+      padding: 32px 0 24px;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Orbitron', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      margin-bottom: 12px;
+      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
+      animation: pulse-badge 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-badge {
+      0%, 100% { box-shadow: 0 0 0px var(--red); }
+      50% { box-shadow: 0 0 18px var(--red); }
+    }
+
+    .logo-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .logo-main {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(38px, 11vw, 54px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+      color: var(--white);
+      text-transform: uppercase;
+      position: relative;
+      text-shadow:
+        0 0 40px rgba(232,0,45,0.4),
+        3px 3px 0 var(--red-dark);
+    }
+
+    .logo-main span {
+      color: var(--red);
+      text-shadow:
+        0 0 40px rgba(232,0,45,0.8),
+        3px 3px 0 #600010;
+    }
+
+    .logo-sub {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(13px, 3.5vw, 17px);
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-top: 4px;
+      text-shadow: 0 0 20px rgba(255,215,0,0.5);
+    }
+
+    .logo-line {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--red), var(--yellow), var(--red), transparent);
+      margin: 16px 0 8px;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+
+    .tagline {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(240,240,240,0.45);
+      font-weight: 600;
+    }
+
+    /* SPEEDOMETER DECORATION */
+    .speedo {
+      position: relative;
+      width: 100%;
+      height: 3px;
+      background: var(--light-gray);
+      margin: 24px 0;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .speedo::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -60%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--red), var(--yellow), transparent);
+      animation: race 1.8s linear infinite;
+    }
+
+    @keyframes race {
+      0% { left: -60%; }
+      100% { left: 110%; }
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--red), transparent);
+    }
+
+    /* ORDER FORM */
+    .order-card {
+      width: 100%;
+      background: var(--carbon);
+      border: 1px solid var(--light-gray);
+      border-top: 3px solid var(--red);
+      padding: 24px;
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .order-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      border-width: 0 28px 28px 0;
+      border-style: solid;
+      border-color: transparent var(--red) transparent transparent;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      font-family: 'Orbitron', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(240,240,240,0.5);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .field-input {
+      width: 100%;
+      background: var(--gray);
+      border: 1px solid var(--light-gray);
+      border-left: 3px solid var(--red);
+      color: var(--white);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .field-input:focus {
+      border-color: var(--yellow);
+      border-left-color: var(--yellow);
+      box-shadow: 0 0 12px rgba(255,215,0,0.15);
+    }
+
+    .field-input::placeholder {
+      color: rgba(240,240,240,0.25);
+    }
+
+    /* BUTTONS */
+    .buttons-grid {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      padding: 18px 24px;
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.2s;
+      clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: rgba(255,255,255,0.1);
+      transform: skewX(-20deg);
+      transition: left 0.4s;
+    }
+
+    .btn:hover::before { left: 140%; }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-call {
+      background: linear-gradient(135deg, #1a6e1a, #0d3d0d);
+      color: #7fff7f;
+      box-shadow: 0 4px 24px rgba(0,200,0,0.25);
+    }
+    .btn-call:hover { box-shadow: 0 4px 32px rgba(0,200,0,0.45); }
+
+    .btn-telegram {
+      background: linear-gradient(135deg, #0d6ea6, #083b5a);
+      color: #87d4f7;
+      box-shadow: 0 4px 24px rgba(0,136,204,0.25);
+    }
+    .btn-telegram:hover { box-shadow: 0 4px 32px rgba(0,136,204,0.45); }
+
+    .btn-max {
+      background: linear-gradient(135deg, #8a2be2, #3d0080);
+      color: #d4a0ff;
+      box-shadow: 0 4px 24px rgba(138,43,226,0.25);
+    }
+    .btn-max:hover { box-shadow: 0 4px 32px rgba(138,43,226,0.45); }
+
+    .btn-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .btn-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .btn-main-text {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .btn-sub-text {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+
+    /* INFO BOX */
+    .info-box {
+      width: 100%;
+      background: var(--carbon);
+      border: 1px solid var(--light-gray);
+      border-left: 3px solid var(--yellow);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-icon { font-size: 26px; flex-shrink: 0; }
+
+    .info-text {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: rgba(240,240,240,0.75);
+    }
+
+    .info-phone {
+      font-family: 'Orbitron', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--yellow);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding-top: 16px;
+    }
+
+    .footer-text {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(240,240,240,0.2);
+    }
+
+    .checkered {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-top: 12px;
+    }
+
+    .checkered span {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--red);
+      color: white;
+      font-family: 'Orbitron', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      z-index: 999;
+      transition: transform 0.3s ease;
+      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header { animation: fadeInUp 0.5s ease both; }
+    .order-card { animation: fadeInUp 0.5s 0.15s ease both; }
+    .section-title { animation: fadeInUp 0.5s 0.25s ease both; }
+    .buttons-grid { animation: fadeInUp 0.5s 0.3s ease both; }
+    .info-box { animation: fadeInUp 0.5s 0.45s ease both; }
+  </style>
+</head>
+<body>
+
+<div class="racing-stripes"></div>
+<div class="racing-stripes-bottom"></div>
+
+<div class="toast" id="toast">Открываем приложение...</div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="badge">🏁 Быстро · Надёжно · Круглосуточно</div>
+    <div class="logo-wrap">
+      <div class="logo-main"><span>TAXI</span></div>
+      <div class="logo-sub">ЧУЛЫМ — МОТОРС</div>
+    </div>
+    <div class="logo-line"></div>
+    <div class="tagline">Ваш личный пит-стоп</div>
+  </header>
+
+  <div class="speedo"></div>
+
+  <!-- ORDER FORM -->
+  <div class="section-title">📍 Маршрут</div>
+
+  <div class="order-card">
+    <div class="field-group">
+      <label class="field-label" for="from">Откуда</label>
+      <input class="field-input" id="from" type="text" placeholder="Адрес подачи..." autocomplete="off" />
+    </div>
+    <div class="field-group" style="margin-bottom:0">
+      <label class="field-label" for="to">Куда</label>
+      <input class="field-input" id="to" type="text" placeholder="Адрес назначения..." autocomplete="off" />
+    </div>
+  </div>
+
+  <!-- CONNECT BUTTONS -->
+  <div class="section-title">🏎 Способ связи</div>
+
+  <div class="buttons-grid">
+
+    <!-- CALL -->
+    <a class="btn btn-call" id="btn-call" href="tel:+79134734735">
+      <span class="btn-icon">📞</span>
+      <span class="btn-text">
+        <span class="btn-main-text">Позвонить</span>
+        <span class="btn-sub-text">Прямой звонок диспетчеру</span>
+      </span>
+    </a>
+
+    <!-- TELEGRAM -->
+    <a class="btn btn-telegram" id="btn-tg" href="#">
+      <span class="btn-icon">✈️</span>
+      <span class="btn-text">
+        <span class="btn-main-text">Telegram</span>
+        <span class="btn-sub-text">Написать сообщение</span>
+      </span>
+    </a>
+
+    <!-- MAX -->
+    <a class="btn btn-max" id="btn-max" href="#">
+      <span class="btn-icon">💬</span>
+      <span class="btn-text">
+        <span class="btn-main-text">MAX</span>
+        <span class="btn-sub-text">Написать в мессенджер</span>
+      </span>
+    </a>
+
+  </div>
+
+  <!-- INFO -->
+  <div class="info-box">
+    <div class="info-icon">🏁</div>
+    <div class="info-text">
+      Диспетчер на связи 24/7
+      <span class="info-phone">+7 (913) 473-47-35</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="checkered">
+      <!-- Chequered flag pattern -->
+      <svg width="120" height="16" viewBox="0 0 120 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0"  y="0"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="8"  y="0"  width="8" height="8" fill="black"/>
+        <rect x="16" y="0"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="24" y="0"  width="8" height="8" fill="black"/>
+        <rect x="32" y="0"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="40" y="0"  width="8" height="8" fill="black"/>
+        <rect x="48" y="0"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="56" y="0"  width="8" height="8" fill="black"/>
+        <rect x="64" y="0"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="72" y="0"  width="8" height="8" fill="black"/>
+        <rect x="80" y="0"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="88" y="0"  width="8" height="8" fill="black"/>
+        <rect x="96" y="0"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="104" y="0" width="8" height="8" fill="black"/>
+        <rect x="112" y="0" width="8" height="8" fill="white" opacity="0.3"/>
+
+        <rect x="0"  y="8"  width="8" height="8" fill="black"/>
+        <rect x="8"  y="8"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="16" y="8"  width="8" height="8" fill="black"/>
+        <rect x="24" y="8"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="32" y="8"  width="8" height="8" fill="black"/>
+        <rect x="40" y="8"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="48" y="8"  width="8" height="8" fill="black"/>
+        <rect x="56" y="8"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="64" y="8"  width="8" height="8" fill="black"/>
+        <rect x="72" y="8"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="80" y="8"  width="8" height="8" fill="black"/>
+        <rect x="88" y="8"  width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="96" y="8"  width="8" height="8" fill="black"/>
+        <rect x="104" y="8" width="8" height="8" fill="white" opacity="0.3"/>
+        <rect x="112" y="8" width="8" height="8" fill="black"/>
+      </svg>
+    </div>
+    <div class="footer-text" style="margin-top:10px">© 2025 Чулым-Моторс · Всегда в гонке</div>
+  </footer>
+
+</div>
+
+<script>
+  const PHONE = '79134734735';
+
+  function getMsg() {
+    const from = document.getElementById('from').value.trim();
+    const to   = document.getElementById('to').value.trim();
+    return `Хочу заказать такси. От - ${from || '___'}, до - ${to || '___'}.`;
+  }
+
+  function showToast(text) {
+    const t = document.getElementById('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // Telegram
+  document.getElementById('btn-tg').addEventListener('click', function(e) {
+    e.preventDefault();
+    const msg = encodeURIComponent(getMsg());
+    const url = `https://t.me/+${PHONE}?text=${msg}`;
+    window.open(url, '_blank');
+    showToast('Открываем Telegram...');
+  });
+
+  // MAX (VK)
+  document.getElementById('btn-max').addEventListener('click', function(e) {
+    e.preventDefault();
+    const msg = encodeURIComponent(getMsg());
+    // MAX messenger — deep link via vk.me (same phone)
+    const url = `https://vk.me/+${PHONE}`;
+    window.open(url, '_blank');
+    showToast('Открываем MAX...');
+  });
+
+  // Call — pre-fill href on page load and on click show toast
+  document.getElementById('btn-call').addEventListener('click', function() {
+    showToast('Звоним диспетчеру...');
+  });
+</script>
+
+</body>
+</html>
